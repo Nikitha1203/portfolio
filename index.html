@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Backend Developer - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
+            color: #ffffff;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .skill-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .typing-effect {
+            border-right: 3px solid #667eea;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: #667eea;
+            }
+
+            51%,
+            100% {
+                border-color: transparent;
+            }
+        }
+
+        .glow {
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-opacity-90 backdrop-filter backdrop-blur-lg z-50 px-6 py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">AI Systems Engineer</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="hover:text-purple-400 transition">About</a>
+                <a href="#architecture" class="hover:text-purple-400 transition">Architecture</a>
+                <a href="#skills" class="hover:text-purple-400 transition">Skills</a>
+                <a href="#philosophy" class="hover:text-purple-400 transition">Philosophy</a>
+                <a href="#contact" class="hover:text-purple-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
+        <!-- Visual Decor -->
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-600 opacity-10 blur-3xl rounded-full"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-indigo-600 opacity-10 blur-3xl rounded-full"></div>
+
+        <div class="text-center max-w-4xl relative z-10">
+            <div class="floating mb-10">
+                <div
+                    class="w-24 h-24 mx-auto bg-gradient-to-r from-purple-500 to-indigo-600 rounded-3xl flex items-center justify-center shadow-2xl transform rotate-12 border border-white border-opacity-20">
+                    <i class="fas fa-microchip text-4xl text-white"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 glow leading-tight tracking-tight">
+                AI <span class="gradient-text">Backend Systems Engineer</span>
+            </h1>
+            <p class="text-xl md:text-3xl mb-8 text-gray-300 font-light tracking-wide">
+                Designing <span class="typing-effect text-purple-400 font-semibold" id="typing-text"></span>
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <span
+                    class="px-5 py-2 bg-white bg-opacity-5 rounded-xl border border-white border-opacity-10 text-sm backdrop-filter backdrop-blur-sm">Python
+                    • FastAPI</span>
+                <span
+                    class="px-5 py-2 bg-white bg-opacity-5 rounded-xl border border-white border-opacity-10 text-sm backdrop-filter backdrop-blur-sm">Agentic
+                    AI • PostgreSQL</span>
+                <span
+                    class="px-5 py-2 bg-white bg-opacity-5 rounded-xl border border-white border-opacity-10 text-sm backdrop-filter backdrop-blur-sm">System
+                    Architecture</span>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-5">
+                <a href="#contact"
+                    class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl font-bold hover:shadow-[0_0_20px_rgba(124,58,237,0.5)] transition-all transform hover:-translate-y-1">
+                    Let's Build Together
+                </a>
+                <a href="#philosophy"
+                    class="w-full sm:w-auto px-10 py-4 border border-white border-opacity-10 rounded-2xl font-bold hover:bg-white hover:bg-opacity-5 transition-all">
+                    Engineering Philosophy
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">Expertise in <span
+                            class="gradient-text">System Design</span> & AI Orchestration</h2>
+                    <p class="text-gray-300 text-xl mb-6 leading-relaxed font-light">
+                        I specialize in building high-performance, modular infrastructures that bridge the gap between
+                        traditional backend architecture and intelligent AI orchestration.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-10 leading-relaxed italic border-l-4 border-purple-500 pl-6">
+                        With 1.5+ years of industry experience, I transform complex manual bottlenecks into streamlined,
+                        automated systems using Python ecosystems and a system-first mindset.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div
+                            class="group p-6 bg-white bg-opacity-5 rounded-2xl border border-white border-opacity-5 hover:border-purple-500 transition-all">
+                            <div
+                                class="text-4xl font-bold text-purple-400 mb-2 group-hover:scale-110 transition-transform">
+                                60%</div>
+                            <div class="text-sm text-gray-500 uppercase tracking-widest font-semibold">Effort Reduction
+                            </div>
+                        </div>
+                        <div
+                            class="group p-6 bg-white bg-opacity-5 rounded-2xl border border-white border-opacity-5 hover:border-indigo-500 transition-all">
+                            <div
+                                class="text-4xl font-bold text-indigo-400 mb-2 group-hover:scale-110 transition-transform">
+                                10K+</div>
+                            <div class="text-sm text-gray-500 uppercase tracking-widest font-semibold">Req / Minute
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 space-y-5">
+                    <div class="card p-8 rounded-3xl border-opacity-20 hover:bg-opacity-10">
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="w-12 h-12 bg-purple-600 bg-opacity-20 rounded-xl flex items-center justify-center mr-5">
+                                <i class="fas fa-layer-group text-purple-400"></i>
+                            </div>
+                            <h4 class="text-xl font-bold">Scalable Architecture</h4>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Designing high-throughput, async-first systems
+                            using FastAPI and modular design patterns for maximum maintainability.</p>
+                    </div>
+                    <div class="card p-8 rounded-3xl border-opacity-20 hover:bg-opacity-10">
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="w-12 h-12 bg-indigo-600 bg-opacity-20 rounded-xl flex items-center justify-center mr-5">
+                                <i class="fas fa-brain text-indigo-400"></i>
+                            </div>
+                            <h4 class="text-xl font-bold">AI Reasoning</h4>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Implementing agentic workflows and LLM
+                            orchestration to power intelligent automation and reasoning engines.</p>
+                    </div>
+                    <div class="card p-8 rounded-3xl border-opacity-20 hover:bg-opacity-10">
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="w-12 h-12 bg-blue-600 bg-opacity-20 rounded-xl flex items-center justify-center mr-5">
+                                <i class="fas fa-shield-alt text-blue-400"></i>
+                            </div>
+                            <h4 class="text-xl font-bold">Enterprise Logic</h4>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Developing secure authorization flows and deep
+                            integrations with enterprise-grade platforms and third-party ecosystems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architectural Focus (Conceptual Deep Dive) -->
+    <section id="architecture" class="py-24 px-6 bg-black bg-opacity-20 relative overflow-hidden">
+        <!-- Background Glow -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-indigo-600 opacity-5 blur-[120px] rounded-full">
+        </div>
+
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-16">Architectural <span
+                    class="gradient-text">Approach</span></h2>
+
+            <div class="card rounded-[3rem] overflow-hidden shadow-2xl group border-white border-opacity-5">
+                <div class="grid lg:grid-cols-2">
+                    <div
+                        class="p-12 lg:p-16 bg-gradient-to-br from-purple-900 to-indigo-900 flex flex-col justify-center">
+                        <div
+                            class="bg-white bg-opacity-10 w-20 h-20 rounded-3xl flex items-center justify-center mb-10 transform group-hover:rotate-6 transition-transform shadow-xl">
+                            <i class="fas fa-project-diagram text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-4xl font-bold mb-6 text-white">AI Orchestration Platforms</h3>
+                        <p class="text-xl opacity-90 mb-10 font-light leading-relaxed text-purple-100">
+                            Developing centralized engines that coordinate multiple AI agents to solve complex,
+                            non-deterministic business problems through modular, scalable backend logic.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-5 py-2 bg-white bg-opacity-10 border border-white border-opacity-10 rounded-2xl text-sm font-semibold tracking-wide">Multi-Agent
+                                Systems</span>
+                            <span
+                                class="px-5 py-2 bg-white bg-opacity-10 border border-white border-opacity-10 rounded-2xl text-sm font-semibold tracking-wide">Async
+                                Core</span>
+                            <span
+                                class="px-5 py-2 bg-white bg-opacity-10 border border-white border-opacity-10 rounded-2xl text-sm font-semibold tracking-wide">System
+                                Reasoning</span>
+                        </div>
+                    </div>
+                    <div
+                        class="p-12 lg:p-16 bg-black bg-opacity-40 backdrop-blur-3xl space-y-12 border-l border-white border-opacity-5">
+                        <div class="space-y-6">
+                            <h4 class="text-purple-400 font-bold uppercase tracking-[0.25em] text-xs">Standard
+                                Integration Pattern</h4>
+                            <div
+                                class="flex items-center text-sm md:text-base text-gray-300 font-mono bg-black bg-opacity-50 p-6 rounded-2xl border border-white border-opacity-5 shadow-inner">
+                                <span class="text-purple-300">Client</span>
+                                <i class="fas fa-long-arrow-alt-right mx-4 text-gray-600"></i>
+                                <span class="text-indigo-300 font-bold">FastAPI</span>
+                                <i class="fas fa-long-arrow-alt-right mx-4 text-gray-600"></i>
+                                <span class="text-blue-300">Agent Layer</span>
+                                <i class="fas fa-long-arrow-alt-right mx-4 text-gray-600"></i>
+                                <span class="text-teal-300">Response</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div>
+                                <h4 class="text-indigo-400 font-bold uppercase tracking-widest text-xs mb-4">Core
+                                    Objective</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Replacing rigid architectures with
+                                    dynamic orchestration layers that adapt to varying data complexity without
+                                    sacrificing production stability or security.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-blue-400 font-bold uppercase tracking-widest text-xs mb-4">Observed
+                                    Impact</h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center text-sm text-gray-300">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-yellow-500 bg-opacity-10 flex items-center justify-center mr-4">
+                                            <i class="fas fa-bolt text-xs text-yellow-500"></i>
+                                        </div>
+                                        60% Process Efficiency
+                                    </li>
+                                    <li class="flex items-center text-sm text-gray-300">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-green-500 bg-opacity-10 flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-xs text-green-500"></i>
+                                        </div>
+                                        Modular Reliability
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Philosophy -->
+    <section id="philosophy" class="py-20 px-6 bg-black bg-opacity-30">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Engineering Philosophy</h2>
+            <div class="card rounded-2xl p-8">
+                <p class="text-lg leading-relaxed mb-6">
+                    My engineering philosophy centers on building robust, scalable, and intelligent backend systems. I
+                    believe in:
+                </p>
+                <ul class="list-disc list-inside text-lg leading-relaxed space-y-2">
+                    <li><strong class="gradient-text">Scalability First:</strong> Designing architectures that can
+                        effortlessly grow with demand.</li>
+                    <li><strong class="gradient-text">Intelligent Automation:</strong> Leveraging AI and agentic
+                        workflows to automate complex tasks and enhance efficiency.</li>
+                    <li><strong class="gradient-text">Clean Code & Best Practices:</strong> Writing maintainable,
+                        readable code and adhering to industry standards.</li>
+                    <li><strong class="gradient-text">Data-Driven Decisions:</strong> Using metrics and insights to
+                        inform development and optimization.</li>
+                    <li><strong class="gradient-text">Continuous Learning:</strong> Staying updated with the latest
+                        technologies and methodologies to deliver cutting-edge solutions.</li>
+                </ul>
+                <p class="text-lg leading-relaxed mt-6">
+                    My goal is to create backend solutions that are not just functional, but also performant, secure,
+                    and future-proof.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-black bg-opacity-20">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Technical <span
+                    class="gradient-text">Competencies</span></h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="card p-8 rounded-2xl border-t-4 border-purple-500">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-server text-purple-400 mr-3"></i> Backend
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>FastAPI & Async IO</li>
+                        <li>Modular Architecture</li>
+                        <li>RESTful API Design</li>
+                    </ul>
+                </div>
+                <!-- Category 2 -->
+                <div class="card p-8 rounded-2xl border-t-4 border-indigo-500">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-brain text-indigo-400 mr-3"></i> AI & Intel
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>Agentic Workflows</li>
+                        <li>LLM Orchestration</li>
+                        <li>Agno Framework</li>
+                        <li>Workflow Optimization</li>
+                    </ul>
+                </div>
+                <!-- Category 3 -->
+                <div class="card p-8 rounded-2xl border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-database text-blue-400 mr-3"></i> Infra
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>PostgreSQL Strategy</li>
+                        <li>Query Optimization</li>
+                        <li>Distributed Systems</li>
+                        <li>Scalable DB Design</li>
+                    </ul>
+                </div>
+                <!-- Category 4 -->
+                <div class="card p-8 rounded-2xl border-t-4 border-teal-500">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-network-wired text-teal-400 mr-3"></i> Integration
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>AEM Development</li>
+                        <li>Enterprise Services</li>
+                        <li>Secure API Design</li>
+                        <li>Third-Party Apps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Currently Exploring -->
+    <section id="exploring" class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-3xl font-bold mb-10">Currently <span class="gradient-text">Exploring</span></h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span
+                    class="px-6 py-3 bg-white bg-opacity-5 rounded-xl border border-white border-opacity-5 hover:border-purple-500 transition">Advanced
+                    LLM Orchestration</span>
+                <span
+                    class="px-6 py-3 bg-white bg-opacity-5 rounded-xl border border-white border-opacity-5 hover:border-indigo-500 transition">Event-Driven
+                    Architecture</span>
+                <span
+                    class="px-6 py-3 bg-white bg-opacity-5 rounded-xl border border-white border-opacity-5 hover:border-blue-500 transition">Scalable
+                    AI Infrastructure</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Let's Connect</h2>
+
+            <div class="card rounded-2xl p-8 text-center">
+                <p class="text-xl mb-8">
+                    Ready to build intelligent backend systems together? Let's discuss how I can bring value to your
+                    projects.
+                </p>
+
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="https://www.linkedin.com/in/gv-nikitha/" target="_blank"
+                        class="text-3xl hover:text-purple-400 transition">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/nikitha1203" target="_blank"
+                        class="text-3xl hover:text-purple-400 transition">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:your-email@example.com" class="text-3xl hover:text-purple-400 transition">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://www.linkedin.com/in/gv-nikitha/" target="_blank"
+                        class="px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full hover:scale-105 transition">
+                        <i class="fab fa-linkedin mr-2"></i> LinkedIn
+                    </a>
+                    <a href="mailto:your-email@example.com"
+                        class="px-8 py-3 border border-purple-500 rounded-full hover:bg-purple-600 hover:bg-opacity-20 transition">
+                        <i class="fas fa-envelope mr-2"></i> Send Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 text-center text-gray-400">
+        <p>&copy; 2024 AI Backend Systems Engineer. Crafted with a focus on scalable intelligence and modular
+            architecture.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Dynamic Typing Effect
+        const typingText = document.getElementById('typing-text');
+        const phrases = ['Scalable APIs', 'Agentic Workflows', 'Intelligent Automation', 'Backend Architectures'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typingText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
+</body>
+
+</html>
